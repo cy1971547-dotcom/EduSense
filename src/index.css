@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #CED1C3;
+    --color-surface: #191C21;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #CED1C3;
+    color: #111827;
+    min-height: 100vh;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #8C9680;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #A1B887;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Gloock', Georgia, serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  /* Glassmorphism surface */
+  .glass {
+    background: rgba(25, 28, 33, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(140, 150, 128, 0.25);
+  }
+
+  /* Option card for quiz */
+  .option-card {
+    @apply w-full text-left p-4 rounded-2xl border transition-all duration-150 font-body text-sm;
+    @apply bg-surface-2 border-border/30 text-text-primary;
+    @apply hover:bg-surface-3 hover:border-primary/40;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50;
+    @apply cursor-pointer;
+  }
+  .option-card.selected {
+    @apply bg-primary/15 border-primary/60 text-text-primary;
+  }
+  .option-card.correct {
+    @apply bg-proficient/15 border-proficient/60 text-proficient;
+  }
+  .option-card.incorrect {
+    @apply bg-weak/15 border-weak/60 text-weak;
+  }
+  .option-card.disabled {
+    @apply cursor-default pointer-events-none;
+  }
+}
